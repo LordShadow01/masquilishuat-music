@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artistas — Masquilishuat Music</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c3aed'/><text y='22' x='6' font-size='18'>🎵</text></svg>">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">🎵</div>
+    <span>Masquilishuat</span><span style="color:var(--text-secondary);font-weight:500">Music</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="artistas.html" class="active">Artistas</a></li>
+    <li><a href="eventos.html">Eventos</a></li>
+    <li><a href="espacios.html">Espacios</a></li>
+    <li><a href="descubrir-ia.html" class="nav-ai-btn">✨ Descubrir IA</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-ghost" data-auth="login" onclick="window.location.href='login.html'">Iniciar Sesión</button>
+    <button class="btn-primary" data-auth="artist" onclick="window.location.href='register.html'">🎤 Soy Artista</button>
+    <div class="user-menu" data-auth="user-menu" style="display:none;align-items:center;gap:10px">
+      <img data-user-avatar src="" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid var(--accent-primary)">
+      <span data-user-name style="font-size:.88rem;font-weight:600"></span>
+      <button class="btn-ghost" onclick="AuthState.logout()" style="padding:6px 14px;font-size:.82rem">Salir</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-container">
+  <!-- HEADER -->
+  <div style="margin-bottom:32px">
+    <div class="section-label">🎤 Artistas</div>
+    <h1 style="font-size:2.2rem;margin:8px 0 6px">Descubre Artistas Emergentes</h1>
+    <p style="color:var(--text-muted)" id="artistsCount">8 artistas registrados en la plataforma</p>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-wrapper" style="margin-bottom:20px">
+    <span class="search-icon">🔍</span>
+    <input type="text" class="search-input" id="searchInput" placeholder="Buscar artistas, géneros, tags..." oninput="filterArtists()">
+  </div>
+
+  <!-- GENRE FILTERS -->
+  <div class="filters-bar" id="genreFilters" style="margin-bottom:10px">
+    <button class="tag active" onclick="setFilter('genre','Todos',this)">Todos</button>
+    <button class="tag" onclick="setFilter('genre','Rock',this)">Rock</button>
+    <button class="tag" onclick="setFilter('genre','Pop',this)">Pop</button>
+    <button class="tag" onclick="setFilter('genre','Hip-Hop',this)">Hip-Hop</button>
+    <button class="tag" onclick="setFilter('genre','Jazz',this)">Jazz</button>
+    <button class="tag" onclick="setFilter('genre','Indie',this)">Indie</button>
+    <button class="tag" onclick="setFilter('genre','Folk',this)">Folk</button>
+    <button class="tag" onclick="setFilter('genre','R&B',this)">R&amp;B</button>
+  </div>
+
+  <!-- DEPARTMENT FILTERS -->
+  <div class="filters-bar" id="deptFilters" style="margin-bottom:16px">
+    <button class="tag active" onclick="setFilter('dept','Todos',this)">Todas</button>
+    <button class="tag" onclick="setFilter('dept','San Salvador',this)">San Salvador</button>
+    <button class="tag" onclick="setFilter('dept','Santa Ana',this)">Santa Ana</button>
+    <button class="tag" onclick="setFilter('dept','San Miguel',this)">San Miguel</button>
+    <button class="tag" onclick="setFilter('dept','La Libertad',this)">La Libertad</button>
+    <button class="tag" onclick="setFilter('dept','Santa Tecla',this)">Santa Tecla</button>
+    <button class="tag" onclick="setFilter('dept','Soyapango',this)">Soyapango</button>
+    <button class="tag" onclick="setFilter('dept','Antiguo Cuscatlán',this)">Antiguo Cuscatlán</button>
+  </div>
+
+  <!-- SORT + COUNT -->
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+    <span id="resultsCount" style="font-size:.85rem;color:var(--text-muted)">8 resultados</span>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="font-size:.82rem;color:var(--text-muted)">Ordenar:</span>
+      <select class="form-select" id="sortSelect" style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:8px 32px 8px 12px;color:var(--text-primary);font-size:.85rem;outline:none;cursor:pointer" onchange="filterArtists()">
+        <option value="followers">Seguidores</option>
+        <option value="rating">Valoración</option>
+        <option value="plays">Reproducciones</option>
+        <option value="name">Nombre A-Z</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ARTISTS GRID -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px" id="artistsGrid"></div>
+
+  <!-- EMPTY STATE -->
+  <div id="emptyState" style="display:none;text-align:center;padding:80px 20px">
+    <div style="font-size:3rem;margin-bottom:16px">🎵</div>
+    <h3 style="margin-bottom:8px">No se encontraron artistas</h3>
+    <p style="color:var(--text-muted)">Intenta con otros términos de búsqueda o filtros</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:12px">
+        <div class="nav-logo-icon">🎵</div>
+        <span>Masquilishuat</span><span style="color:var(--text-secondary);font-weight:500">Music</span>
+      </div>
+      <p style="font-size:.85rem;color:var(--text-muted);line-height:1.7">Plataforma de música emergente salvadoreña impulsada por Inteligencia Artificial.</p>
+    </div>
+    <div class="footer-col"><h4>Plataforma</h4><ul><li><a href="artistas.html">Artistas</a></li><li><a href="eventos.html">Eventos</a></li><li><a href="espacios.html">Espacios</a></li><li><a href="descubrir-ia.html">Descubrir con IA</a></li></ul></div>
+    <div class="footer-col"><h4>Para Artistas</h4><ul><li><a href="register.html?role=artist">Registrar Perfil</a></li><li><a href="#">Subir Música</a></li><li><a href="#">Recursos</a></li></ul></div>
+    <div class="footer-col"><h4>Contacto</h4><ul><li><a href="#">📧 hola@masquilishuat.sv</a></li><li><a href="#">📍 San Salvador, El Salvador</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Masquilishuat Music</span><span>Hecho con ❤️ para la música salvadoreña</span></div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script>
+  let activeGenre = 'Todos';
+  let activeDept = 'Todos';
+
+  function setFilter(type, value, btn) {
+    if (type === 'genre') {
+      activeGenre = value;
+      document.querySelectorAll('#genreFilters .tag').forEach(b => b.classList.remove('active'));
+    } else {
+      activeDept = value;
+      document.querySelectorAll('#deptFilters .tag').forEach(b => b.classList.remove('active'));
+    }
+    btn.classList.add('active');
+    filterArtists();
+  }
+
+  function filterArtists() {
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    const sort = document.getElementById('sortSelect').value;
+
+    let filtered = DEMO_ARTISTS.filter(a => {
+      const matchSearch = !search || a.name.toLowerCase().includes(search) ||
+        a.genre.toLowerCase().includes(search) ||
+        a.tags.some(t => t.toLowerCase().includes(search));
+      const matchGenre = activeGenre === 'Todos' || a.genre.toLowerCase().includes(activeGenre.toLowerCase()) ||
+        a.tags.some(t => t.toLowerCase().includes(activeGenre.toLowerCase()));
+      const matchDept = activeDept === 'Todos' || a.city === activeDept || a.department === activeDept;
+      return matchSearch && matchGenre && matchDept;
+    });
+
+    // Sort
+    if (sort === 'followers') filtered.sort((a, b) => b.followers - a.followers);
+    else if (sort === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+    else if (sort === 'plays') filtered.sort((a, b) => b.plays - a.plays);
+    else if (sort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+    renderArtists(filtered);
+  }
+
+  function renderArtists(artists) {
+    const grid = document.getElementById('artistsGrid');
+    const empty = document.getElementById('emptyState');
+    const count = document.getElementById('resultsCount');
+
+    count.textContent = `${artists.length} resultado${artists.length !== 1 ? 's' : ''}`;
+
+    if (artists.length === 0) {
+      grid.innerHTML = '';
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+
+    grid.innerHTML = artists.map(a => `
+      <div class="card" onclick="window.location.href='perfil-artista.html?id=${a.id}'" style="cursor:pointer">
+        <div style="height:220px;background:url('${a.cover}') center/cover;position:relative">
+          <span class="badge badge-genre" style="position:absolute;top:12px;left:12px">${a.genre}</span>
+          ${a.verified ? '<span style="position:absolute;top:12px;right:12px;background:rgba(0,0,0,.7);border-radius:6px;padding:3px 8px;font-size:.72rem;color:#4ade80;font-weight:600">✓ Verificado</span>' : ''}
+          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 50%)"></div>
+        </div>
+        <div style="padding:16px">
+          <h4 style="font-family:var(--font-display);font-size:1rem;margin-bottom:3px">${a.name}</h4>
+          <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:10px">📍 ${a.city}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <div style="font-size:.8rem;color:var(--text-secondary)">
+              <span>👥 ${(a.followers/1000).toFixed(1)}k</span>
+              <span style="margin-left:10px">▶️ ${(a.plays/1000).toFixed(0)}k</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:3px;font-size:.82rem;font-weight:700;color:#fbbf24">⭐ ${a.rating}</div>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            ${a.tags.slice(0,3).map(t=>`<span class="tag" style="font-size:.72rem;padding:3px 8px">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Init
+  renderArtists(DEMO_ARTISTS);
+</script>
+<style>
+  @media(max-width:1024px){#artistsGrid{grid-template-columns:repeat(2,1fr)!important}}
+  @media(max-width:600px){#artistsGrid{grid-template-columns:1fr!important}}
+  .form-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236262a0' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;-webkit-appearance:none}
+  .user-menu{display:flex;align-items:center;gap:10px}
+</style>
+</body>
+</html>

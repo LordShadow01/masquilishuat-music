@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Descubrimiento con IA — Masquilishuat Music</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c3aed'/><text y='22' x='6' font-size='18'>🎵</text></svg>">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">🎵</div>
+    <span>Masquilishuat</span><span style="color:var(--text-secondary);font-weight:500">Music</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="artistas.html">Artistas</a></li>
+    <li><a href="eventos.html">Eventos</a></li>
+    <li><a href="espacios.html">Espacios</a></li>
+    <li><a href="descubrir-ia.html" class="nav-ai-btn active">✨ Descubrir IA</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-ghost" data-auth="login" onclick="window.location.href='login.html'">Iniciar Sesión</button>
+    <button class="btn-primary" data-auth="artist" onclick="window.location.href='register.html'">🎤 Soy Artista</button>
+    <div class="user-menu" data-auth="user-menu" style="display:none;align-items:center;gap:10px">
+      <img data-user-avatar src="" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid var(--accent-primary)">
+      <span data-user-name style="font-size:.88rem;font-weight:600"></span>
+      <button class="btn-ghost" onclick="AuthState.logout()" style="padding:6px 14px;font-size:.82rem">Salir</button>
+    </div>
+  </div>
+</nav>
+
+<!-- QUIZ SECTION -->
+<div id="quizSection" class="page-container" style="max-width:720px;padding-top:60px">
+  <div style="text-align:center;margin-bottom:48px">
+    <span style="background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.3);border-radius:20px;padding:8px 18px;font-size:.85rem;color:var(--accent-light)">✨ Motor de IA · Masquilishuat Music</span>
+    <h1 style="font-family:var(--font-display);font-size:2.5rem;font-weight:800;margin:20px 0 12px">Descubrimiento <span style="color:var(--accent-light)">Personalizado</span></h1>
+    <p style="color:var(--text-secondary);font-size:1rem;line-height:1.6">Cuéntanos tus gustos y nuestra IA encontrará artistas,<br>eventos y espacios perfectos para ti.</p>
+  </div>
+
+  <!-- STEP 1: GENRES -->
+  <div class="quiz-card">
+    <h3 class="quiz-question">🎵 ¿Qué géneros te gustan? <span style="color:var(--text-muted);font-weight:400;font-size:.85rem">(elige varios)</span></h3>
+    <div class="quiz-options flex-wrap" id="genreOptions">
+      <button class="quiz-tag" onclick="toggleGenre('Rock',this)">Rock</button>
+      <button class="quiz-tag" onclick="toggleGenre('Pop',this)">Pop</button>
+      <button class="quiz-tag" onclick="toggleGenre('Hip-Hop',this)">Hip-Hop</button>
+      <button class="quiz-tag" onclick="toggleGenre('Jazz',this)">Jazz</button>
+      <button class="quiz-tag" onclick="toggleGenre('Indie',this)">Indie</button>
+      <button class="quiz-tag" onclick="toggleGenre('Folk',this)">Folk</button>
+      <button class="quiz-tag" onclick="toggleGenre('R&B',this)">R&amp;B</button>
+      <button class="quiz-tag" onclick="toggleGenre('Reggaetón',this)">Reggaetón</button>
+      <button class="quiz-tag" onclick="toggleGenre('Cumbia',this)">Cumbia</button>
+      <button class="quiz-tag" onclick="toggleGenre('Soul',this)">Soul</button>
+      <button class="quiz-tag" onclick="toggleGenre('Electrónica',this)">Electrónica</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: MOOD -->
+  <div class="quiz-card">
+    <h3 class="quiz-question">❤️ ¿Qué estado de ánimo buscas?</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px" id="moodOptions">
+      <button class="quiz-mood-btn" onclick="selectMood('Energético',this)"><span class="mood-icon">⚡</span> Energético</button>
+      <button class="quiz-mood-btn" onclick="selectMood('Relajado',this)"><span class="mood-icon">🌿</span> Relajado</button>
+      <button class="quiz-mood-btn" onclick="selectMood('Bailable',this)"><span class="mood-icon">💃</span> Bailable</button>
+      <button class="quiz-mood-btn" onclick="selectMood('Melancólico',this)"><span class="mood-icon">🌙</span> Melancólico</button>
+      <button class="quiz-mood-btn" onclick="selectMood('Romántico',this)"><span class="mood-icon">❤️</span> Romántico</button>
+      <button class="quiz-mood-btn" onclick="selectMood('Introspectivo',this)"><span class="mood-icon">🧘</span> Introspectivo</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: ROLE -->
+  <div class="quiz-card">
+    <h3 class="quiz-question">👤 ¿Cuál es tu rol?</h3>
+    <div class="quiz-options" id="roleOptions">
+      <button class="quiz-tag" onclick="selectRole2('Soy fanático',this)">Soy fanático</button>
+      <button class="quiz-tag" onclick="selectRole2('Gestor cultural',this)">Gestor cultural</button>
+      <button class="quiz-tag" onclick="selectRole2('Productor musical',this)">Productor musical</button>
+      <button class="quiz-tag" onclick="selectRole2('Venue / Espacio',this)">Venue / Espacio</button>
+      <button class="quiz-tag" onclick="selectRole2('Estudiante',this)">Estudiante</button>
+    </div>
+  </div>
+
+  <!-- ANALYZE BTN -->
+  <div style="text-align:center;margin-top:32px">
+    <button class="btn-primary" id="analyzeBtn" style="padding:14px 32px;font-size:1rem;opacity:.5;cursor:not-allowed" disabled onclick="runAIAnalysis()">
+      ✨ Analizar con IA ✨
+    </button>
+    <p style="font-size:.8rem;color:var(--text-muted);margin-top:10px" id="analyzeHint">Selecciona al menos un género o estado de ánimo</p>
+  </div>
+</div>
+
+<!-- RESULTS SECTION (hidden initially) -->
+<div id="resultsSection" style="display:none" class="page-container" style="max-width:1100px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:32px">
+    <div>
+      <h2 style="font-family:var(--font-display);font-size:1.8rem">✨ Tus Recomendaciones</h2>
+      <p style="color:var(--text-muted);margin-top:6px">Basadas en tu perfil musical personalizado</p>
+    </div>
+    <button class="btn-secondary" onclick="resetQuiz()">← Nueva búsqueda</button>
+  </div>
+
+  <!-- AI PROFILE -->
+  <div class="ai-card" style="margin-bottom:32px;padding:24px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <div style="width:42px;height:42px;background:linear-gradient(135deg,var(--accent-primary),#4f46e5);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem">✨</div>
+      <div>
+        <div style="font-weight:700">Tu Perfil Musical IA</div>
+        <div style="font-size:.82rem;color:var(--text-muted)">Análisis basado en tus preferencias</div>
+      </div>
+    </div>
+    <div id="userProfileTags" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+  </div>
+
+  <!-- RECOMMENDED ARTISTS -->
+  <div style="margin-bottom:40px">
+    <h3 style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:20px">🎤 Artistas Recomendados</h3>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px" id="recArtists"></div>
+  </div>
+
+  <!-- RECOMMENDED EVENTS -->
+  <div style="margin-bottom:40px">
+    <h3 style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:20px">📅 Eventos Recomendados</h3>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px" id="recEvents"></div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script>
+  let selectedGenres = [];
+  let selectedMood = '';
+  let selectedRole2 = '';
+
+  function toggleGenre(g, btn) {
+    if (selectedGenres.includes(g)) {
+      selectedGenres = selectedGenres.filter(x => x !== g);
+      btn.classList.remove('active');
+    } else {
+      selectedGenres.push(g);
+      btn.classList.add('active');
+    }
+    updateAnalyzeBtn();
+  }
+
+  function selectMood(m, btn) {
+    selectedMood = m;
+    document.querySelectorAll('.quiz-mood-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    updateAnalyzeBtn();
+  }
+
+  function selectRole2(r, btn) {
+    selectedRole2 = r;
+    document.querySelectorAll('#roleOptions .quiz-tag').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function updateAnalyzeBtn() {
+    const btn = document.getElementById('analyzeBtn');
+    const hint = document.getElementById('analyzeHint');
+    const canAnalyze = selectedGenres.length > 0 || selectedMood;
+    btn.disabled = !canAnalyze;
+    btn.style.opacity = canAnalyze ? '1' : '.5';
+    btn.style.cursor = canAnalyze ? 'pointer' : 'not-allowed';
+    hint.style.display = canAnalyze ? 'none' : 'block';
+  }
+
+  function runAIAnalysis() {
+    const btn = document.getElementById('analyzeBtn');
+    btn.textContent = '⏳ Analizando...';
+    btn.disabled = true;
+
+    // Simulate AI processing
+    setTimeout(() => {
+      showResults();
+    }, 1800);
+  }
+
+  function showResults() {
+    document.getElementById('quizSection').style.display = 'none';
+    document.getElementById('resultsSection').style.display = 'block';
+
+    // Profile tags
+    const tagsEl = document.getElementById('userProfileTags');
+    const allPrefs = [...selectedGenres, selectedMood, selectedRole2].filter(Boolean);
+    tagsEl.innerHTML = allPrefs.map(p => `<span class="tag active">${p}</span>`).join('');
+
+    // Recommend artists
+    const recArtists = AIEngine.recommend({ genres: selectedGenres, mood: selectedMood });
+    document.getElementById('recArtists').innerHTML = recArtists.map(a => `
+      <div class="card" onclick="window.location.href='perfil-artista.html?id=${a.id}'">
+        <div style="position:relative">
+          <img src="${a.cover}" alt="${a.name}" style="width:100%;height:160px;object-fit:cover">
+          <div style="position:absolute;top:8px;right:8px;background:linear-gradient(135deg,var(--accent-primary),#4f46e5);border-radius:6px;padding:4px 8px;font-size:.75rem;font-weight:700">${a.matchScore}% match</div>
+        </div>
+        <div style="padding:14px">
+          <h4 style="font-family:var(--font-display);font-size:.9rem;margin-bottom:3px">${a.name}</h4>
+          <div style="font-size:.78rem;color:var(--text-muted);margin-bottom:8px">${a.genre} · ${a.city}</div>
+          <div style="height:3px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden">
+            <div style="width:${a.matchScore}%;height:100%;background:linear-gradient(90deg,var(--accent-primary),var(--teal));border-radius:2px"></div>
+          </div>
+        </div>
+      </div>`).join('');
+
+    // Recommend events
+    const recEvents = AIEngine.recommendEvents({ genres: selectedGenres });
+    document.getElementById('recEvents').innerHTML = recEvents.map(e => `
+      <div class="card" onclick="window.location.href='eventos.html'">
+        <div style="position:relative">
+          <img src="${e.cover}" alt="${e.title}" style="width:100%;height:160px;object-fit:cover">
+          <div style="position:absolute;top:8px;left:8px;background:var(--accent-primary);border-radius:6px;padding:5px 9px;font-family:var(--font-display);text-align:center;line-height:1.1">
+            <div style="font-weight:800;font-size:.95rem">${e.date.day}</div>
+            <div style="font-size:.6rem">${e.date.month}</div>
+          </div>
+          ${e.isFree ? '<span class="badge badge-free" style="position:absolute;top:8px;right:8px">GRATIS</span>' : `<span class="badge badge-price" style="position:absolute;top:8px;right:8px">$${e.price}</span>`}
+        </div>
+        <div style="padding:14px">
+          <h4 style="font-family:var(--font-display);font-size:.9rem;margin-bottom:4px">${e.title}</h4>
+          <div style="font-size:.78rem;color:var(--text-muted);margin-bottom:8px">📍 ${e.venue}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="badge badge-genre">${e.genre}</span>
+            <span style="font-size:.75rem;font-weight:700;color:var(--teal)">${e.matchScore}% relevante</span>
+          </div>
+        </div>
+      </div>`).join('');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetQuiz() {
+    selectedGenres = [];
+    selectedMood = '';
+    selectedRole2 = '';
+    document.querySelectorAll('.quiz-tag, .quiz-mood-btn').forEach(b => b.classList.remove('active'));
+    updateAnalyzeBtn();
+    document.getElementById('analyzeBtn').textContent = '✨ Analizar con IA ✨';
+    document.getElementById('resultsSection').style.display = 'none';
+    document.getElementById('quizSection').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+<style>
+  .quiz-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .quiz-question {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .quiz-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .quiz-tag {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 8px 16px;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: .88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .quiz-tag:hover { border-color: var(--accent-primary); color: var(--accent-light); background: var(--accent-glow); }
+  .quiz-tag.active { border-color: var(--accent-primary); color: var(--accent-light); background: rgba(124,58,237,.2); }
+  .quiz-mood-btn {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 12px;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: .88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .quiz-mood-btn:hover { border-color: var(--accent-primary); color: var(--accent-light); background: var(--accent-glow); }
+  .quiz-mood-btn.active { border-color: var(--accent-primary); color: var(--accent-light); background: rgba(124,58,237,.2); }
+  .mood-icon { font-size: 1.2rem; }
+  .user-menu { display:flex; align-items:center; gap:10px; }
+  @media(max-width:768px){
+    #recArtists{grid-template-columns:1fr 1fr!important}
+    #recEvents{grid-template-columns:1fr!important}
+    div[style*="grid-template-columns:1fr 1fr 1fr"]{grid-template-columns:1fr 1fr!important}
+  }
+</style>
+</body>
+</html>

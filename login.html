@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión — Masquilishuat Music</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c3aed'/><text y='22' x='6' font-size='18'>🎵</text></svg>">
+</head>
+<body class="auth-body">
+
+<div class="auth-page">
+  <!-- LEFT PANEL -->
+  <div class="auth-left">
+    <div class="auth-left-content">
+      <a href="index.html" class="nav-logo" style="margin-bottom:40px;display:inline-flex">
+        <div class="nav-logo-icon">🎵</div>
+        <span>Masquilishuat</span><span style="color:var(--text-secondary);font-weight:500">Music</span>
+      </a>
+      <div class="auth-visual">
+        <div class="auth-visual-bg"></div>
+        <div class="auth-visual-content">
+          <div class="audio-visualizer" id="loginViz" style="height:80px;justify-content:center"></div>
+          <h2 style="font-family:var(--font-display);font-size:1.8rem;margin:24px 0 12px">Bienvenido de vuelta</h2>
+          <p style="color:var(--text-secondary);line-height:1.6">La escena musical salvadoreña te está esperando. Conecta, descubre y crea.</p>
+          <div class="auth-stats">
+            <div class="auth-stat"><span class="auth-stat-val">148+</span><span>Artistas</span></div>
+            <div class="auth-stat"><span class="auth-stat-val">63</span><span>Eventos</span></div>
+            <div class="auth-stat"><span class="auth-stat-val">892+</span><span>Conexiones</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL: FORM -->
+  <div class="auth-right">
+    <div class="auth-form-container">
+      <h1 class="auth-title">Iniciar Sesión</h1>
+      <p class="auth-subtitle">Accede a tu cuenta de Masquilishuat Music</p>
+
+      <!-- ROLE SELECTOR -->
+      <div class="role-selector">
+        <button class="role-btn active" data-role="public" onclick="selectRole('public', this)">
+          <span class="role-icon">🎧</span>
+          <span class="role-label">Público</span>
+        </button>
+        <button class="role-btn" data-role="artist" onclick="selectRole('artist', this)">
+          <span class="role-icon">🎤</span>
+          <span class="role-label">Artista</span>
+        </button>
+        <button class="role-btn" data-role="producer" onclick="selectRole('producer', this)">
+          <span class="role-icon">🎛️</span>
+          <span class="role-label">Productor</span>
+        </button>
+      </div>
+
+      <!-- FORM -->
+      <div class="auth-form">
+        <div class="form-group">
+          <label class="form-label">Correo electrónico</label>
+          <input type="email" class="form-input" id="loginEmail" placeholder="tu@correo.com" autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <label class="form-label">Contraseña</label>
+            <a href="#" style="font-size:.8rem;color:var(--accent-light)">¿Olvidaste tu contraseña?</a>
+          </div>
+          <div style="position:relative">
+            <input type="password" class="form-input" id="loginPassword" placeholder="••••••••" autocomplete="current-password">
+            <button type="button" class="eye-btn" onclick="togglePassword('loginPassword', this)">👁️</button>
+          </div>
+        </div>
+
+        <div id="loginError" class="error-msg" style="display:none"></div>
+
+        <button class="btn-submit" id="loginBtn" onclick="handleLogin()">
+          <span id="loginBtnText">Iniciar Sesión</span>
+          <span id="loginBtnLoad" style="display:none" class="loading-spinner" style="width:20px;height:20px"></span>
+        </button>
+
+        <div class="auth-divider"><span>o continúa con</span></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <button class="btn-social" onclick="showToast('Próximamente disponible','info')">
+            <span>🌐</span> Google
+          </button>
+          <button class="btn-social" onclick="showToast('Próximamente disponible','info')">
+            <span>📘</span> Facebook
+          </button>
+        </div>
+
+        <p class="auth-switch">
+          ¿No tienes cuenta?
+          <a href="register.html" style="color:var(--accent-light);font-weight:600">Regístrate gratis →</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  let selectedRole = 'public';
+
+  // Build visualizer
+  const viz = document.getElementById('loginViz');
+  for (let i = 0; i < 20; i++) {
+    const bar = document.createElement('div');
+    bar.className = 'audio-bar';
+    bar.style.cssText = `height:${Math.random()*60+10}px;animation-delay:${Math.random()*1.2}s;animation-duration:${0.4+Math.random()*0.8}s`;
+    viz.appendChild(bar);
+  }
+
+  function selectRole(role, btn) {
+    selectedRole = role;
+    document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function togglePassword(id, btn) {
+    const inp = document.getElementById(id);
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+    btn.textContent = inp.type === 'password' ? '👁️' : '🙈';
+  }
+
+  async function handleLogin() {
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const errEl = document.getElementById('loginError');
+    const btn = document.getElementById('loginBtn');
+    const btnText = document.getElementById('loginBtnText');
+
+    errEl.style.display = 'none';
+
+    if (!email || !password) {
+      errEl.textContent = 'Por favor completa todos los campos';
+      errEl.style.display = 'block';
+      return;
+    }
+
+    // Loading state
+    btn.disabled = true;
+    btnText.textContent = 'Iniciando sesión...';
+
+    const result = await AuthState.loginWithEmail(email, password);
+
+    btn.disabled = false;
+    btnText.textContent = 'Iniciar Sesión';
+
+    if (result.success) {
+      showToast('¡Bienvenido de nuevo! 🎵', 'success');
+      setTimeout(() => {
+        // Redirect based on role
+        if (selectedRole === 'artist') {
+          window.location.href = 'artistas.html';
+        } else {
+          window.location.href = 'index.html';
+        }
+      }, 1000);
+    } else {
+      errEl.textContent = result.error || 'Error al iniciar sesión';
+      errEl.style.display = 'block';
+    }
+  }
+
+  // Enter key support
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter') handleLogin();
+  });
+</script>
+</body>
+</html>

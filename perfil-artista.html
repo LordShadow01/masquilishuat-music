@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil de Artista — Masquilishuat Music</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c3aed'/><text y='22' x='6' font-size='18'>🎵</text></svg>">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">🎵</div>
+    <span>Masquilishuat</span><span style="color:var(--text-secondary);font-weight:500">Music</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="artistas.html" class="active">Artistas</a></li>
+    <li><a href="eventos.html">Eventos</a></li>
+    <li><a href="espacios.html">Espacios</a></li>
+    <li><a href="descubrir-ia.html" class="nav-ai-btn">✨ Descubrir IA</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-ghost" data-auth="login" onclick="window.location.href='login.html'">Iniciar Sesión</button>
+    <button class="btn-primary" data-auth="artist" onclick="window.location.href='register.html'">🎤 Soy Artista</button>
+    <div class="user-menu" data-auth="user-menu" style="display:none;align-items:center;gap:10px">
+      <img data-user-avatar src="" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid var(--accent-primary)">
+      <span data-user-name style="font-size:.88rem;font-weight:600"></span>
+      <button class="btn-ghost" onclick="AuthState.logout()" style="padding:6px 14px;font-size:.82rem">Salir</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO COVER -->
+<div id="artistCover" style="height:240px;background:center/cover no-repeat;position:relative;margin-top:var(--nav-height)">
+  <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,16,.3),rgba(8,8,16,.95))"></div>
+</div>
+
+<!-- PROFILE CONTENT -->
+<div style="max-width:1100px;margin:0 auto;padding:0 32px 80px">
+  <div style="display:grid;grid-template-columns:1fr 300px;gap:32px;align-items:start">
+    <!-- LEFT: ARTIST INFO -->
+    <div>
+      <!-- ARTIST CARD -->
+      <div class="ai-card" style="margin-top:-60px;position:relative;z-index:2;padding:28px;margin-bottom:24px">
+        <div style="display:flex;align-items:flex-start;gap:20px">
+          <div id="artistAvatar" style="width:80px;height:80px;border-radius:16px;background:center/cover no-repeat;border:3px solid var(--accent-primary);flex-shrink:0"></div>
+          <div style="flex:1">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px">
+              <h1 id="artistName" style="font-family:var(--font-display);font-size:1.4rem;font-weight:800"></h1>
+              <span id="verifiedBadge" style="display:none;background:rgba(74,222,128,.15);border:1px solid rgba(74,222,128,.3);border-radius:6px;padding:3px 8px;font-size:.75rem;font-weight:600;color:var(--green)">✓ Verificado</span>
+            </div>
+            <div id="artistGenre" style="font-size:.9rem;color:var(--accent-light);margin-bottom:4px"></div>
+            <div id="artistCity" style="font-size:.85rem;color:var(--text-muted);margin-bottom:12px"></div>
+            <!-- STATS ROW -->
+            <div style="display:flex;gap:24px;flex-wrap:wrap">
+              <div style="text-align:center"><div id="statFollowers" style="font-family:var(--font-display);font-size:1.1rem;font-weight:800"></div><div style="font-size:.72rem;color:var(--text-muted)">Seguidores</div></div>
+              <div style="text-align:center"><div id="statPlays" style="font-family:var(--font-display);font-size:1.1rem;font-weight:800"></div><div style="font-size:.72rem;color:var(--text-muted)">Reproducciones</div></div>
+              <div style="text-align:center"><div id="statRating" style="font-family:var(--font-display);font-size:1.1rem;font-weight:800;color:#fbbf24"></div><div style="font-size:.72rem;color:var(--text-muted)">Valoración</div></div>
+            </div>
+          </div>
+        </div>
+        <!-- BIO -->
+        <p id="artistBio" style="margin-top:16px;font-size:.9rem;color:var(--text-secondary);line-height:1.7;padding-top:16px;border-top:1px solid var(--border)"></p>
+        <!-- HASHTAGS -->
+        <div id="artistTags" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"></div>
+        <!-- SOCIAL -->
+        <div id="artistSocial" style="display:flex;gap:16px;margin-top:14px;font-size:.82rem;color:var(--text-muted)"></div>
+      </div>
+
+      <!-- AUDIO SAMPLES -->
+      <div class="ai-card" style="padding:24px;margin-bottom:24px">
+        <h3 style="font-family:var(--font-display);font-size:1rem;margin-bottom:16px">🎵 Muestra Musical</h3>
+        <div id="audioSamples"></div>
+      </div>
+
+      <!-- UPCOMING EVENTS -->
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:1.1rem;margin-bottom:16px">📅 Próximos Eventos</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" id="artistEvents"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div style="position:sticky;top:calc(var(--nav-height) + 20px)">
+      <!-- ACTION BUTTONS -->
+      <div class="ai-card" style="padding:20px;margin-bottom:20px">
+        <button class="btn-primary" id="followBtn" style="width:100%;justify-content:center;padding:12px;margin-bottom:10px" onclick="toggleFollow()">
+          👥 Seguir Artista
+        </button>
+        <button class="btn-secondary" style="width:100%;justify-content:center;padding:12px;margin-bottom:10px" onclick="showToast('Mensaje enviado ✅','success')">
+          💬 Contactar / Contratar
+        </button>
+        <button class="btn-ghost" style="width:100%;padding:12px;font-size:.85rem" onclick="navigator.share ? navigator.share({title: document.title, url: window.location.href}) : showToast('URL copiada al portapapeles','info')">
+          🔗 Compartir Perfil
+        </button>
+      </div>
+
+      <!-- AI AUDIO ANALYSIS -->
+      <div class="ai-card" style="padding:20px">
+        <h4 style="font-family:var(--font-display);font-size:.9rem;margin-bottom:16px">🎵 Análisis de Audio · IA</h4>
+        <div id="audioAnalysis"></div>
+        <div id="bpmBadge" style="margin-top:12px;display:flex;align-items:center;gap:8px;font-size:.82rem">
+          <span style="width:10px;height:10px;background:var(--green);border-radius:50%"></span>
+          <span style="color:var(--text-muted)">Tempo detectado: </span>
+          <span id="bpmValue" style="color:var(--green);font-weight:700"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script>
+  let isFollowing = false;
+
+  function loadArtist() {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id') || '1';
+    const artist = DEMO_ARTISTS.find(a => a.id === id) || DEMO_ARTISTS[0];
+
+    // Cover
+    document.getElementById('artistCover').style.backgroundImage = `url('${artist.cover}')`;
+    document.getElementById('artistAvatar').style.backgroundImage = `url('${artist.cover}')`;
+    document.title = `${artist.name} — Masquilishuat Music`;
+
+    // Info
+    document.getElementById('artistName').textContent = artist.name;
+    document.getElementById('artistGenre').textContent = `${artist.genre} · ${artist.subGenres?.join(', ') || ''}`;
+    document.getElementById('artistCity').textContent = `📍 ${artist.city}, El Salvador`;
+    document.getElementById('statFollowers').textContent = (artist.followers/1000).toFixed(1) + 'k';
+    document.getElementById('statPlays').textContent = (artist.plays/1000).toFixed(0) + 'k';
+    document.getElementById('statRating').textContent = '⭐ ' + artist.rating;
+    document.getElementById('artistBio').textContent = artist.bio;
+    if (artist.verified) document.getElementById('verifiedBadge').style.display = '';
+
+    // Tags
+    const tagsEl = document.getElementById('artistTags');
+    artist.tags.forEach(t => {
+      tagsEl.innerHTML += `<span class="tag active" style="font-size:.78rem">#${t}</span>`;
+    });
+
+    // Social
+    document.getElementById('artistSocial').innerHTML = `
+      <span>📸 @${artist.name.toLowerCase().replace(/\s+/g,'')}</span>
+      <span>🎵 ${artist.name.replace(/\s+/g,'')}Music</span>`;
+
+    // Audio samples
+    const samples = [
+      { name: `${artist.name} - Demo Track 1`, duration: '3:42', progress: 65 },
+      { name: `${artist.name} - Live Session`, duration: '5:18', progress: 0 },
+      { name: `${artist.name} - Single 2024`, duration: '4:01', progress: 0 }
+    ];
+    const samplesEl = document.getElementById('audioSamples');
+    samples.forEach((s, i) => {
+      samplesEl.innerHTML += `
+        <div style="display:flex;align-items:center;gap:14px;padding:12px;border-radius:10px;background:var(--bg-secondary);margin-bottom:8px;transition:background .2s;cursor:pointer" onmouseover="this.style.background='var(--bg-card-hover)'" onmouseout="this.style.background='var(--bg-secondary)'" onclick="togglePlay(this)">
+          <button style="width:36px;height:36px;border-radius:50%;background:var(--accent-primary);border:none;color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0" class="play-btn">▶️</button>
+          <div style="flex:1">
+            <div style="font-size:.85rem;font-weight:500;margin-bottom:4px">${s.name}</div>
+            <div style="height:3px;background:rgba(255,255,255,.08);border-radius:2px">
+              <div style="width:${s.progress}%;height:100%;background:linear-gradient(90deg,var(--accent-primary),var(--teal));border-radius:2px"></div>
+            </div>
+          </div>
+          <span style="font-size:.78rem;color:var(--text-muted);flex-shrink:0">${s.duration}</span>
+        </div>`;
+    });
+
+    // Audio analysis
+    const analysisEl = document.getElementById('audioAnalysis');
+    const audioData = [
+      { label: 'Energía', value: artist.audio.energia, color: '#ef4444' },
+      { label: 'Danzabilidad', value: artist.audio.danzabilidad, color: '#f59e0b' },
+      { label: 'Acústico', value: artist.audio.acustico, color: '#10b981' },
+      { label: 'Positividad', value: artist.audio.positividad, color: '#3b82f6' }
+    ];
+    audioData.forEach(d => {
+      analysisEl.innerHTML += `
+        <div style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:4px;color:var(--text-secondary)">
+            <span>${d.label}</span><span>${d.value}%</span>
+          </div>
+          <div style="height:5px;background:rgba(255,255,255,.08);border-radius:3px">
+            <div style="width:${d.value}%;height:100%;background:${d.color};border-radius:3px;transition:width 1s ease"></div>
+          </div>
+        </div>`;
+    });
+    document.getElementById('bpmValue').textContent = artist.audio.bpm + ' BPM';
+
+    // Events
+    const eventsEl = document.getElementById('artistEvents');
+    const artistEvents = DEMO_EVENTS.filter(e => e.artists.includes(artist.name)).slice(0, 2);
+    if (!artistEvents.length) {
+      eventsEl.innerHTML = '<p style="color:var(--text-muted);font-size:.85rem;grid-column:1/3">No hay eventos próximos para este artista.</p>';
+    } else {
+      artistEvents.forEach(e => {
+        eventsEl.innerHTML += `
+          <div class="card" onclick="window.location.href='eventos.html'" style="cursor:pointer">
+            <div style="position:relative">
+              <img src="${e.cover}" alt="${e.title}" style="width:100%;height:130px;object-fit:cover">
+              <div style="position:absolute;top:8px;left:8px;background:var(--accent-primary);border-radius:6px;padding:4px 7px;font-family:var(--font-display);text-align:center;line-height:1.1">
+                <div style="font-weight:800;font-size:.85rem">${e.date.day}</div>
+                <div style="font-size:.6rem">${e.date.month}</div>
+              </div>
+              ${e.isFree ? '<span class="badge badge-free" style="position:absolute;top:8px;right:8px">GRATIS</span>' : ''}
+            </div>
+            <div style="padding:12px">
+              <div style="font-family:var(--font-display);font-size:.85rem;margin-bottom:3px">${e.title}</div>
+              <div style="font-size:.75rem;color:var(--text-muted)">📍 ${e.venue.split(',')[0]}</div>
+            </div>
+          </div>`;
+      });
+    }
+  }
+
+  function togglePlay(el) {
+    const btn = el.querySelector('.play-btn');
+    btn.textContent = btn.textContent === '▶️' ? '⏸️' : '▶️';
+    showToast('Reproducción simulada 🎵', 'info', 2000);
+  }
+
+  function toggleFollow() {
+    isFollowing = !isFollowing;
+    const btn = document.getElementById('followBtn');
+    if (isFollowing) {
+      btn.textContent = '✅ Siguiendo';
+      btn.style.background = 'rgba(74,222,128,.15)';
+      btn.style.border = '1px solid rgba(74,222,128,.3)';
+      btn.style.color = 'var(--green)';
+      showToast('¡Ahora sigues a este artista! 🎵', 'success');
+    } else {
+      btn.textContent = '👥 Seguir Artista';
+      btn.style.background = '';
+      btn.style.border = '';
+      btn.style.color = '';
+      showToast('Dejaste de seguir al artista', 'info');
+    }
+  }
+
+  loadArtist();
+</script>
+<style>
+  .user-menu{display:flex;align-items:center;gap:10px}
+  @media(max-width:900px){
+    div[style*="grid-template-columns:1fr 300px"]{grid-template-columns:1fr!important}
+    div[style*="position:sticky"]{position:relative!important;top:0!important}
+    div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}
+  }
+</style>
+</body>
+</html>

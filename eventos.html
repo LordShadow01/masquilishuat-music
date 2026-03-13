@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eventos — Masquilishuat Music</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c3aed'/><text y='22' x='6' font-size='18'>🎵</text></svg>">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">🎵</div>
+    <span>Masquilishuat</span><span style="color:var(--text-secondary);font-weight:500">Music</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="artistas.html">Artistas</a></li>
+    <li><a href="eventos.html" class="active">Eventos</a></li>
+    <li><a href="espacios.html">Espacios</a></li>
+    <li><a href="descubrir-ia.html" class="nav-ai-btn">✨ Descubrir IA</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-ghost" data-auth="login" onclick="window.location.href='login.html'">Iniciar Sesión</button>
+    <button class="btn-primary" data-auth="artist" onclick="window.location.href='register.html'">🎤 Soy Artista</button>
+    <div class="user-menu" data-auth="user-menu" style="display:none;align-items:center;gap:10px">
+      <img data-user-avatar src="" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid var(--accent-primary)">
+      <span data-user-name style="font-size:.88rem;font-weight:600"></span>
+      <button class="btn-ghost" onclick="AuthState.logout()" style="padding:6px 14px;font-size:.82rem">Salir</button>
+    </div>
+  </div>
+</nav>
+
+<div style="padding-top:var(--nav-height);display:grid;grid-template-columns:1fr 340px;gap:0;min-height:calc(100vh - var(--nav-height))">
+  <!-- MAIN CONTENT -->
+  <div style="padding:40px 32px;border-right:1px solid var(--border)">
+    <div style="margin-bottom:28px">
+      <div class="section-label">📅 Eventos</div>
+      <h1 style="font-size:2rem;margin:8px 0 4px">Eventos Musicales</h1>
+      <p style="color:var(--text-muted);font-size:.9rem">Descubre los próximos eventos de la escena musical salvadoreña</p>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-wrapper" style="margin-bottom:16px">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" id="eventSearch" placeholder="Buscar eventos, venue, género..." oninput="filterEvents()">
+    </div>
+
+    <!-- GENRE FILTERS -->
+    <div class="filters-bar" id="genreFilters" style="margin-bottom:8px">
+      <button class="tag active" onclick="setFilter('genre','Todos',this)">Todos</button>
+      <button class="tag" onclick="setFilter('genre','Rock',this)">Rock</button>
+      <button class="tag" onclick="setFilter('genre','Pop',this)">Pop</button>
+      <button class="tag" onclick="setFilter('genre','Hip-Hop',this)">Hip-Hop</button>
+      <button class="tag" onclick="setFilter('genre','Jazz',this)">Jazz</button>
+      <button class="tag" onclick="setFilter('genre','Indie',this)">Indie</button>
+      <button class="tag" onclick="setFilter('genre','Folk',this)">Folk</button>
+      <button class="tag" onclick="setFilter('genre','Soul',this)">Soul</button>
+      <button class="tag" onclick="setFilter('genre','Reggaetón',this)">Reggaetón</button>
+      <button class="tag" onclick="setFilter('genre','Cumbia',this)">Cumbia</button>
+      <button class="tag" onclick="setFilter('genre','Multigenero',this)">Multigenero</button>
+    </div>
+
+    <!-- PRICE FILTERS -->
+    <div class="filters-bar" style="margin-bottom:24px">
+      <button class="tag active" style="background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.3);color:var(--green)" onclick="setFilter('price','Todos',this)" id="priceAll">Todos</button>
+      <button class="tag" onclick="setFilter('price','Gratis',this)" id="priceFree">Gratis</button>
+      <button class="tag" onclick="setFilter('price','Pago',this)" id="pricePaid">Pago</button>
+    </div>
+
+    <!-- EVENTS GRID -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" id="eventsGrid"></div>
+    <div id="eventsEmpty" style="display:none;text-align:center;padding:60px 20px">
+      <div style="font-size:3rem;margin-bottom:12px">📅</div>
+      <h3>No se encontraron eventos</h3>
+      <p style="color:var(--text-muted);margin-top:8px">Intenta con otros filtros o términos de búsqueda</p>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div style="padding:40px 24px;position:sticky;top:var(--nav-height);height:calc(100vh - var(--nav-height));overflow-y:auto">
+    <!-- SELECTED EVENT DETAIL -->
+    <div id="eventDetail">
+      <h3 style="font-size:1rem;font-weight:600;color:var(--text-secondary);margin-bottom:16px">Selecciona un evento</h3>
+      <p style="font-size:.85rem;color:var(--text-muted);line-height:1.6">Haz clic en cualquier evento de la lista para ver sus detalles completos, artistas participantes y opciones de registro.</p>
+      
+      <!-- QUICK LIST -->
+      <div style="margin-top:24px">
+        <h4 style="font-size:.85rem;font-weight:600;color:var(--text-secondary);margin-bottom:12px">Próximos eventos</h4>
+        <div id="quickEventList"></div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="ai-card" style="margin-top:24px;padding:20px">
+      <h4 style="font-family:var(--font-display);font-size:.95rem;margin-bottom:16px">Estadísticas de la Escena</h4>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="text-align:center"><div style="font-family:var(--font-display);font-size:1.6rem;font-weight:800;color:var(--accent-light)">8</div><div style="font-size:.75rem;color:var(--text-muted)">Eventos este mes</div></div>
+        <div style="text-align:center"><div style="font-family:var(--font-display);font-size:1.6rem;font-weight:800;color:var(--teal)">2.4k</div><div style="font-size:.75rem;color:var(--text-muted)">Entradas vendidas</div></div>
+        <div style="text-align:center"><div style="font-family:var(--font-display);font-size:1.6rem;font-weight:800;color:var(--orange)">23</div><div style="font-size:.75rem;color:var(--text-muted)">Artistas en escena</div></div>
+        <div style="text-align:center"><div style="font-family:var(--font-display);font-size:1.6rem;font-weight:800;color:var(--green)">5</div><div style="font-size:.75rem;color:var(--text-muted)">Venues activos</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script>
+  let activeGenre = 'Todos', activePrice = 'Todos';
+  let selectedEvent = null;
+
+  function setFilter(type, value, btn) {
+    if (type === 'genre') {
+      activeGenre = value;
+      document.querySelectorAll('#genreFilters .tag').forEach(b => b.classList.remove('active'));
+    } else {
+      activePrice = value;
+      document.querySelectorAll('.filters-bar:nth-of-type(3) .tag').forEach(b => b.classList.remove('active'));
+    }
+    btn.classList.add('active');
+    filterEvents();
+  }
+
+  function filterEvents() {
+    const search = document.getElementById('eventSearch').value.toLowerCase();
+    let filtered = DEMO_EVENTS.filter(e => {
+      const matchSearch = !search || e.title.toLowerCase().includes(search) || e.venue.toLowerCase().includes(search) || e.genre.toLowerCase().includes(search);
+      const matchGenre = activeGenre === 'Todos' || e.genre.toLowerCase().includes(activeGenre.toLowerCase());
+      const matchPrice = activePrice === 'Todos' || (activePrice === 'Gratis' && e.isFree) || (activePrice === 'Pago' && !e.isFree);
+      return matchSearch && matchGenre && matchPrice;
+    });
+    renderEvents(filtered);
+  }
+
+  function renderEvents(events) {
+    const grid = document.getElementById('eventsGrid');
+    const empty = document.getElementById('eventsEmpty');
+
+    if (!events.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
+    empty.style.display = 'none';
+
+    grid.innerHTML = events.map(e => {
+      const pct = Math.round((e.attendees / e.capacity) * 100);
+      return `
+        <div class="card" onclick="showEventDetail('${e.id}')" style="cursor:pointer;${selectedEvent === e.id ? 'border-color:var(--accent-primary);background:var(--bg-card-hover)' : ''}">
+          <div style="height:180px;background:url('${e.cover}') center/cover;position:relative">
+            <div style="position:absolute;top:12px;left:12px;background:var(--accent-primary);border-radius:8px;padding:5px 9px;font-family:var(--font-display);text-align:center;line-height:1.1">
+              <div style="font-weight:800;font-size:1rem">${e.date.day}</div>
+              <div style="font-size:.65rem;font-weight:600">${e.date.month}</div>
+            </div>
+            ${e.isFree ? `<span class="badge badge-free" style="position:absolute;top:12px;right:12px">GRATIS</span>` : `<span class="badge badge-price" style="position:absolute;top:12px;right:12px">$${e.price}</span>`}
+            <span class="badge badge-genre" style="position:absolute;bottom:10px;left:12px">${e.genre}</span>
+          </div>
+          <div style="padding:14px">
+            <h4 style="font-family:var(--font-display);font-size:.9rem;margin-bottom:5px">${e.title}</h4>
+            <div style="font-size:.78rem;color:var(--text-muted);margin-bottom:2px">🕐 ${e.time}</div>
+            <div style="font-size:.78rem;color:var(--text-muted);margin-bottom:8px">📍 ${e.venue}</div>
+            <div style="font-size:.75rem;color:var(--text-secondary);margin-bottom:4px">👥 ${e.attendees.toLocaleString()} asistentes</div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+            <div style="text-align:right;font-size:.72rem;color:var(--text-muted);margin-top:3px">${pct}% ocupado</div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function showEventDetail(id) {
+    selectedEvent = id;
+    const event = DEMO_EVENTS.find(e => e.id === id);
+    if (!event) return;
+
+    const pct = Math.round((event.attendees / event.capacity) * 100);
+    document.getElementById('eventDetail').innerHTML = `
+      <div style="margin-bottom:16px;border-radius:12px;overflow:hidden">
+        <img src="${event.cover}" alt="${event.title}" style="width:100%;height:160px;object-fit:cover">
+      </div>
+      <span class="badge badge-genre" style="margin-bottom:10px;display:inline-block">${event.genre}</span>
+      <h3 style="font-family:var(--font-display);font-size:1.1rem;margin-bottom:8px">${event.title}</h3>
+      <p style="font-size:.83rem;color:var(--text-secondary);line-height:1.6;margin-bottom:16px">${event.description}</p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+        <div style="font-size:.83rem;color:var(--text-secondary)">📅 ${event.date.full}</div>
+        <div style="font-size:.83rem;color:var(--text-secondary)">🕐 ${event.time}</div>
+        <div style="font-size:.83rem;color:var(--text-secondary)">📍 ${event.venue}</div>
+        <div style="font-size:.83rem;color:var(--text-secondary)">👥 ${event.attendees.toLocaleString()} / ${event.capacity.toLocaleString()} lugares</div>
+      </div>
+      ${event.artists.length ? `
+        <div style="margin-bottom:16px">
+          <h4 style="font-size:.82rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px">Artistas</h4>
+          ${event.artists.map(a => {
+            const artist = DEMO_ARTISTS.find(ar => ar.name === a);
+            return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+              ${artist ? `<img src="${artist.cover}" style="width:32px;height:32px;border-radius:50%;object-fit:cover">` : '<div style="width:32px;height:32px;border-radius:50%;background:var(--accent-glow)"></div>'}
+              <div>
+                <div style="font-size:.85rem;font-weight:600;color:var(--accent-light)">${a}</div>
+                ${artist ? `<div style="font-size:.75rem;color:var(--text-muted)">${artist.genre}</div>` : ''}
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      ` : ''}
+      <button class="btn-${event.isFree ? 'teal' : 'primary'}" onclick="showToast('Registro procesado correctamente 🎉', 'success')" style="width:100%;justify-content:center;padding:12px">
+        ${event.isFree ? '✅ Registrarme Gratis' : `🎟️ Comprar Entrada - $${event.price}`}
+      </button>`;
+
+    filterEvents();
+  }
+
+  // Quick event list
+  function renderQuickList() {
+    const container = document.getElementById('quickEventList');
+    container.innerHTML = DEMO_EVENTS.slice(0, 3).map(e => `
+      <div onclick="showEventDetail('${e.id}')" style="display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;cursor:pointer;margin-bottom:4px;transition:background .2s" onmouseover="this.style.background='var(--bg-card)'" onmouseout="this.style.background=''">
+        <img src="${e.cover}" style="width:42px;height:42px;border-radius:8px;object-fit:cover;flex-shrink:0">
+        <div>
+          <div style="font-size:.82rem;font-weight:600;line-height:1.3">${e.title}</div>
+          <div style="font-size:.75rem;color:var(--text-muted)">${e.date.day} ${e.date.month}</div>
+        </div>
+      </div>`).join('');
+  }
+
+  renderEvents(DEMO_EVENTS);
+  renderQuickList();
+</script>
+<style>
+  .user-menu{display:flex;align-items:center;gap:10px}
+  @media(max-width:1024px){
+    [style*="grid-template-columns:1fr 340px"]{grid-template-columns:1fr!important}
+    [style*="position:sticky"]{display:none!important}
+    #eventsGrid{grid-template-columns:1fr!important}
+  }
+  @media(max-width:768px){
+    #eventsGrid{grid-template-columns:1fr!important}
+    div[style*="padding:40px 32px"]{padding:24px 20px!important}
+  }
+</style>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masquilishuat Music — Plataforma Musical de El Salvador</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c3aed'/><text y='22' x='6' font-size='18'>🎵</text></svg>">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">🎵</div>
+    <span>Masquilishuat</span><span style="color:var(--text-secondary);font-weight:500">Music</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Inicio</a></li>
+    <li><a href="artistas.html">Artistas</a></li>
+    <li><a href="eventos.html">Eventos</a></li>
+    <li><a href="espacios.html">Espacios</a></li>
+    <li><a href="descubrir-ia.html" class="nav-ai-btn">✨ Descubrir IA</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-ghost" data-auth="login" onclick="window.location.href='login.html'">Iniciar Sesión</button>
+    <button class="btn-primary" data-auth="artist" onclick="window.location.href='register.html'">🎤 Soy Artista</button>
+    <div class="user-menu" data-auth="user-menu" style="display:none">
+      <img data-user-avatar src="" alt="avatar" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid var(--accent-primary)">
+      <span data-user-name style="font-size:.88rem;font-weight:600;cursor:pointer"></span>
+      <button class="btn-ghost" onclick="AuthState.logout()" style="padding:6px 14px;font-size:.82rem">Salir</button>
+    </div>
+    <div class="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero-section">
+  <div class="hero-bg">
+    <div class="hero-gradient"></div>
+    <div class="hero-particles" id="heroParticles"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span>🎵</span> Plataforma Musical con IA para El Salvador
+    </div>
+    <h1 class="hero-title">
+      El talento musical<br>
+      <span class="hero-accent">salvadoreño merece</span><br>
+      ser escuchado
+    </h1>
+    <p class="hero-desc">
+      Masquilishuat Music conecta artistas emergentes, gestores culturales y audiencias mediante Inteligencia Artificial para visibilizar y potenciar la escena musical nacional.
+    </p>
+    <div class="hero-visualizer">
+      <div class="audio-visualizer" id="heroVisualizer"></div>
+    </div>
+    <div class="hero-actions">
+      <button class="btn-primary" style="padding:13px 28px;font-size:1rem" onclick="window.location.href='descubrir-ia.html'">
+        ✨ Descubrir con IA →
+      </button>
+      <button class="btn-secondary" style="padding:13px 28px;font-size:1rem" onclick="window.location.href='artistas.html'">
+        🎤 Ver Artistas
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-icon">🎤</div>
+      <div class="stat-value" data-target="148">0</div>
+      <div class="stat-label">Artistas Registrados</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">📅</div>
+      <div class="stat-value" data-target="63">0</div>
+      <div class="stat-label">Eventos Activos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">🏛️</div>
+      <div class="stat-value" data-target="27">0</div>
+      <div class="stat-label">Espacios Culturales</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">🔗</div>
+      <div class="stat-value" data-target="892">0</div>
+      <div class="stat-label">Conexiones Generadas</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ARTISTAS DESTACADOS ===== -->
+<section class="section-container">
+  <div class="section-header">
+    <div>
+      <div class="section-label">✨ Destacados</div>
+      <h2>Artistas Emergentes</h2>
+    </div>
+    <a href="artistas.html" class="ver-todos-link">Ver todos →</a>
+  </div>
+  <div class="artists-grid" id="featuredArtists"></div>
+</section>
+
+<!-- ===== IA DISCOVERY ===== -->
+<section class="ia-section">
+  <div class="ia-left">
+    <div class="section-label">✨ Inteligencia Artificial</div>
+    <h2>Descubrimiento musical<br>personalizado con IA</h2>
+    <p>Nuestro motor de recomendación analiza tus preferencias musicales para conectarte con artistas, eventos y espacios culturales que se alinean perfectamente con tu gusto.</p>
+    <ul class="ia-features">
+      <li><span class="feature-dot">✨</span> Análisis de audio para clasificar estilos musicales</li>
+      <li><span class="feature-dot">👥</span> Emparejamiento inteligente artista-evento-espacio</li>
+      <li><span class="feature-dot">🎵</span> Recomendaciones personalizadas en tiempo real</li>
+    </ul>
+    <button class="btn-primary" style="margin-top:24px;padding:12px 26px" onclick="window.location.href='descubrir-ia.html'">
+      ✨ Probar el motor de IA →
+    </button>
+  </div>
+  <div class="ia-right">
+    <div class="ai-card" style="padding:28px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+        <span style="width:10px;height:10px;background:var(--green);border-radius:50%;animation:pulse 2s infinite"></span>
+        <span style="font-size:.85rem;color:var(--text-secondary)">Análisis de Audio en Vivo</span>
+      </div>
+      <div class="audio-visualizer" id="iaVisualizer" style="height:60px;margin-bottom:20px"></div>
+      <div class="stat-bars" id="iaBars"></div>
+      <div class="match-card" style="margin-top:16px">
+        <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=40&h=40&fit=crop" alt="artist" style="width:38px;height:38px;border-radius:50%;object-fit:cover">
+        <div>
+          <div style="font-size:.85rem;font-weight:600">Match encontrado: Carlos Mendoza</div>
+          <div style="font-size:.8rem;color:var(--teal);font-weight:600">94% compatibilidad</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EVENTOS ===== -->
+<section class="section-container">
+  <div class="section-header">
+    <div>
+      <div class="section-label">📅 Próximamente</div>
+      <h2>Eventos Musicales</h2>
+    </div>
+    <a href="eventos.html" class="ver-todos-link">Ver todos →</a>
+  </div>
+  <div class="events-grid" id="homeEvents"></div>
+</section>
+
+<!-- ===== CTA ARTISTA ===== -->
+<section class="cta-section">
+  <div class="cta-card">
+    <div class="cta-icon">🎵</div>
+    <h2>¿Eres músico salvadoreño?</h2>
+    <p>Registra tu perfil, sube tu música y conecta con productores, gestores culturales y espacios que están buscando talento como el tuyo.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <button class="btn-primary" style="padding:14px 30px;font-size:1rem" onclick="window.location.href='register.html?role=artist'">
+        🎤 Registrar mi perfil gratis
+      </button>
+      <button class="btn-secondary" style="padding:14px 30px;font-size:1rem" onclick="window.location.href='artistas.html'">
+        Saber más →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:12px">
+        <div class="nav-logo-icon">🎵</div>
+        <span>Masquilishuat</span><span style="color:var(--text-secondary);font-weight:500">Music</span>
+      </div>
+      <p>Plataforma de música emergente salvadoreña impulsada por Inteligencia Artificial.</p>
+      <div class="footer-social">
+        <div class="social-btn">📷</div>
+        <div class="social-btn">🐦</div>
+        <div class="social-btn">▶️</div>
+        <div class="social-btn">🎵</div>
+      </div>
+      <div style="margin-top:16px;padding:12px 16px;background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.2);border-radius:8px;font-size:.8rem;color:var(--text-secondary)">
+        Proyecto apoyado por el <span style="color:var(--accent-light);font-weight:600">Ministerio de Cultura de El Salvador</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Plataforma</h4>
+      <ul>
+        <li><a href="artistas.html">Artistas</a></li>
+        <li><a href="eventos.html">Eventos</a></li>
+        <li><a href="espacios.html">Espacios</a></li>
+        <li><a href="descubrir-ia.html">Descubrir con IA</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Para Artistas</h4>
+      <ul>
+        <li><a href="register.html?role=artist">Registrar Perfil</a></li>
+        <li><a href="#">Subir Música</a></li>
+        <li><a href="eventos.html">Postularse a Eventos</a></li>
+        <li><a href="#">Conectar con Productores</a></li>
+        <li><a href="#">Recursos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="mailto:hola@masquilishuat.sv">📧 hola@masquilishuat.sv</a></li>
+        <li><a href="#">📍 San Salvador, El Salvador</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Masquilishuat Music — Todos los derechos reservados</span>
+    <span>Hecho con ❤️ para la música salvadoreña</span>
+  </div>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Render hero visualizer
+  const heroViz = document.getElementById('heroVisualizer');
+  for (let i = 0; i < 40; i++) {
+    const bar = document.createElement('div');
+    bar.className = 'audio-bar';
+    const h = Math.random() * 40 + 10;
+    bar.style.height = h + 'px';
+    bar.style.animationDelay = (Math.random() * 1) + 's';
+    bar.style.animationDuration = (0.5 + Math.random() * 0.8) + 's';
+    heroViz.appendChild(bar);
+  }
+
+  // IA visualizer
+  const iaViz = document.getElementById('iaVisualizer');
+  for (let i = 0; i < 30; i++) {
+    const bar = document.createElement('div');
+    bar.className = 'audio-bar';
+    bar.style.height = (Math.random() * 50 + 10) + 'px';
+    bar.style.animationDelay = (Math.random() * 1.2) + 's';
+    bar.style.animationDuration = (0.4 + Math.random() * 0.9) + 's';
+    iaViz.appendChild(bar);
+  }
+
+  // IA stat bars
+  const iaBarsEl = document.getElementById('iaBars');
+  const iaStats = [
+    { label: 'Energía', value: 82, color: '#ef4444' },
+    { label: 'Danzabilidad', value: 75, color: '#f59e0b' },
+    { label: 'Acústico', value: 30, color: '#10b981' },
+    { label: 'Positividad', value: 68, color: '#3b82f6' }
+  ];
+  iaStats.forEach(s => {
+    iaBarsEl.innerHTML += `
+      <div class="stat-bar-container">
+        <div class="stat-bar-header"><span>${s.label}</span><span>${s.value}%</span></div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:${s.value}%;background:${s.color}"></div></div>
+      </div>`;
+  });
+
+  // Featured artists
+  const featuredArtistsEl = document.getElementById('featuredArtists');
+  const featured = DEMO_ARTISTS.slice(0, 4);
+  featured.forEach(a => {
+    featuredArtistsEl.innerHTML += `
+      <div class="artist-card card" onclick="window.location.href='perfil-artista.html?id=${a.id}'">
+        <div class="artist-card-img" style="background-image:url('${a.cover}')">
+          <span class="badge badge-genre" style="position:absolute;top:12px;left:12px">${a.genre}</span>
+          ${a.verified ? '<span style="position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);border-radius:6px;padding:3px 8px;font-size:.72rem;color:#4ade80">✓ Verificado</span>' : ''}
+        </div>
+        <div class="artist-card-body">
+          <h4 style="font-family:var(--font-display);font-size:.95rem;margin-bottom:2px">${a.name}</h4>
+          <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:10px">📍 ${a.city}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <div style="font-size:.8rem;color:var(--text-secondary)">
+              <span>👥 ${(a.followers/1000).toFixed(1)}k</span>
+              <span style="margin-left:10px">▶️ ${(a.plays/1000).toFixed(0)}k</span>
+            </div>
+            <div class="rating">⭐ ${a.rating}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            ${a.tags.slice(0,3).map(t=>`<span class="tag">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>`;
+  });
+
+  // Events
+  const homeEventsEl = document.getElementById('homeEvents');
+  DEMO_EVENTS.slice(0, 3).forEach(e => {
+    const pct = Math.round((e.attendees / e.capacity) * 100);
+    homeEventsEl.innerHTML += `
+      <div class="event-card card" onclick="window.location.href='eventos.html'">
+        <div class="event-card-img" style="background-image:url('${e.cover}')">
+          <div class="event-date-badge"><div style="font-weight:800;font-size:1.1rem">${e.date.day}</div><div style="font-size:.7rem">${e.date.month}</div></div>
+          ${e.isFree ? '<span class="badge badge-free" style="position:absolute;top:12px;right:12px">GRATIS</span>' : `<span class="badge badge-price" style="position:absolute;top:12px;right:12px">$${e.price}</span>`}
+          <span class="badge badge-genre" style="position:absolute;bottom:12px;left:12px">${e.genre}</span>
+        </div>
+        <div style="padding:16px">
+          <h4 style="font-family:var(--font-display);font-size:.95rem;margin-bottom:6px">${e.title}</h4>
+          <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:3px">🕐 ${e.time}</div>
+          <div style="font-size:.8rem;color:var(--text-muted);margin-bottom:10px">📍 ${e.venue}</div>
+          <div style="font-size:.78rem;color:var(--text-secondary);margin-bottom:4px">👥 ${e.attendees.toLocaleString()} asistentes</div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+        </div>
+      </div>`;
+  });
+</script>
+</body>
+</html>

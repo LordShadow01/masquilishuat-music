@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrarse — Masquilishuat Music</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c3aed'/><text y='22' x='6' font-size='18'>🎵</text></svg>">
+</head>
+<body class="auth-body">
+
+<div class="auth-page">
+  <!-- LEFT PANEL -->
+  <div class="auth-left">
+    <div class="auth-left-content">
+      <a href="index.html" class="nav-logo" style="margin-bottom:36px;display:inline-flex">
+        <div class="nav-logo-icon">🎵</div>
+        <span>Masquilishuat</span><span style="color:var(--text-secondary);font-weight:500">Music</span>
+      </a>
+      <div class="auth-visual">
+        <div class="audio-visualizer" id="regViz" style="height:60px;justify-content:center"></div>
+        <h2 style="font-family:var(--font-display);font-size:1.6rem;margin:20px 0 10px">Únete a la escena</h2>
+        <p style="color:var(--text-secondary);line-height:1.6;font-size:.9rem;margin-bottom:24px">Sé parte de la comunidad musical salvadoreña más grande. Conecta, colabora y crece.</p>
+
+        <!-- BENEFITS PER ROLE -->
+        <div class="role-benefits" id="roleBenefits">
+          <div class="benefit-item"><span>✅</span> Descubre artistas con IA personalizada</div>
+          <div class="benefit-item"><span>✅</span> Accede a eventos exclusivos</div>
+          <div class="benefit-item"><span>✅</span> Conecta con la escena musical</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="auth-right">
+    <div class="auth-form-container">
+      <h1 class="auth-title">Crear cuenta</h1>
+      <p class="auth-subtitle">¡Es gratis y solo toma 2 minutos!</p>
+
+      <!-- ROLE SELECTOR -->
+      <div class="role-selector" style="margin-bottom:24px">
+        <button class="role-btn active" data-role="public" onclick="selectRole('public', this)">
+          <span class="role-icon">🎧</span>
+          <span class="role-label">Público</span>
+        </button>
+        <button class="role-btn" data-role="artist" onclick="selectRole('artist', this)">
+          <span class="role-icon">🎤</span>
+          <span class="role-label">Artista</span>
+        </button>
+        <button class="role-btn" data-role="producer" onclick="selectRole('producer', this)">
+          <span class="role-icon">🎛️</span>
+          <span class="role-label">Productor</span>
+        </button>
+      </div>
+
+      <div class="auth-form" id="registerForm">
+        <!-- NAME -->
+        <div class="form-group">
+          <label class="form-label" id="nameLabel">Nombre completo</label>
+          <input type="text" class="form-input" id="regName" placeholder="Tu nombre" autocomplete="name">
+        </div>
+
+        <!-- ARTIST NAME (hidden by default) -->
+        <div class="form-group" id="artistNameGroup" style="display:none">
+          <label class="form-label">Nombre artístico</label>
+          <input type="text" class="form-input" id="regArtistName" placeholder="Ej: El Tigre SV">
+        </div>
+
+        <!-- EMAIL -->
+        <div class="form-group">
+          <label class="form-label">Correo electrónico</label>
+          <input type="email" class="form-input" id="regEmail" placeholder="tu@correo.com" autocomplete="email">
+        </div>
+
+        <!-- PHONE -->
+        <div class="form-group">
+          <label class="form-label">Teléfono <span style="color:var(--text-muted);font-weight:400">(opcional)</span></label>
+          <input type="tel" class="form-input" id="regPhone" placeholder="+503 xxxx-xxxx">
+        </div>
+
+        <!-- DEPARTMENT -->
+        <div class="form-group">
+          <label class="form-label">Departamento</label>
+          <select class="form-select" id="regDepartment">
+            <option value="">Selecciona tu departamento</option>
+            <option>San Salvador</option>
+            <option>Santa Ana</option>
+            <option>San Miguel</option>
+            <option>La Libertad</option>
+            <option>Sonsonate</option>
+            <option>Usulután</option>
+            <option>San Vicente</option>
+            <option>La Paz</option>
+            <option>Chalatenango</option>
+            <option>Cuscatlán</option>
+            <option>Ahuachapán</option>
+            <option>Cabañas</option>
+            <option>Morazán</option>
+            <option>La Unión</option>
+          </select>
+        </div>
+
+        <!-- GENRE (artists/producers) -->
+        <div class="form-group" id="genreGroup" style="display:none">
+          <label class="form-label">Género musical principal</label>
+          <select class="form-select" id="regGenre">
+            <option value="">Selecciona un género</option>
+            <option>Rock</option>
+            <option>Rock Alternativo</option>
+            <option>Pop</option>
+            <option>Hip-Hop</option>
+            <option>Jazz</option>
+            <option>Indie</option>
+            <option>Folk</option>
+            <option>R&B / Soul</option>
+            <option>Reggaetón</option>
+            <option>Cumbia</option>
+            <option>Electrónica</option>
+            <option>Clásica</option>
+            <option>Salsa</option>
+            <option>Otro</option>
+          </select>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="form-group">
+          <label class="form-label">Contraseña</label>
+          <div style="position:relative">
+            <input type="password" class="form-input" id="regPassword" placeholder="Mínimo 6 caracteres" oninput="checkPasswordStrength(this.value)">
+            <button type="button" class="eye-btn" onclick="togglePassword('regPassword', this)">👁️</button>
+          </div>
+          <div class="password-strength">
+            <div class="strength-bar" id="str1"></div>
+            <div class="strength-bar" id="str2"></div>
+            <div class="strength-bar" id="str3"></div>
+            <div class="strength-bar" id="str4"></div>
+          </div>
+          <span id="strengthLabel" style="font-size:.75rem;color:var(--text-muted)"></span>
+        </div>
+
+        <!-- CONFIRM PASSWORD -->
+        <div class="form-group">
+          <label class="form-label">Confirmar contraseña</label>
+          <div style="position:relative">
+            <input type="password" class="form-input" id="regConfirm" placeholder="Repite tu contraseña">
+            <button type="button" class="eye-btn" onclick="togglePassword('regConfirm', this)">👁️</button>
+          </div>
+        </div>
+
+        <!-- TERMS -->
+        <label class="terms-check">
+          <input type="checkbox" id="regTerms">
+          <span>Acepto los <a href="#" style="color:var(--accent-light)">Términos de Servicio</a> y la <a href="#" style="color:var(--accent-light)">Política de Privacidad</a> de Masquilishuat Music</span>
+        </label>
+
+        <div id="regError" class="error-msg" style="display:none"></div>
+
+        <button class="btn-submit" id="regBtn" onclick="handleRegister()">
+          <span id="regBtnText">Crear cuenta gratis 🎵</span>
+        </button>
+
+        <div class="auth-divider"><span>o regístrate con</span></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <button class="btn-social" onclick="showToast('Próximamente disponible','info')">
+            <span>🌐</span> Google
+          </button>
+          <button class="btn-social" onclick="showToast('Próximamente disponible','info')">
+            <span>📘</span> Facebook
+          </button>
+        </div>
+
+        <p class="auth-switch">
+          ¿Ya tienes cuenta?
+          <a href="login.html" style="color:var(--accent-light);font-weight:600">Iniciar sesión →</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  let selectedRole = 'public';
+
+  // Visualizer
+  const viz = document.getElementById('regViz');
+  for (let i = 0; i < 20; i++) {
+    const bar = document.createElement('div');
+    bar.className = 'audio-bar';
+    bar.style.cssText = `height:${Math.random()*50+10}px;animation-delay:${Math.random()*1}s;animation-duration:${0.5+Math.random()*0.8}s`;
+    viz.appendChild(bar);
+  }
+
+  // Check URL param
+  const urlRole = new URLSearchParams(window.location.search).get('role');
+  if (urlRole) {
+    const btn = document.querySelector(`[data-role="${urlRole}"]`);
+    if (btn) selectRole(urlRole, btn);
+  }
+
+  const ROLE_BENEFITS = {
+    public: ['Descubre artistas con IA personalizada', 'Accede a eventos exclusivos', 'Conecta con la escena musical'],
+    artist: ['Crea tu perfil artístico completo', 'Sube tu música y samples', 'Conecta con productores y venues', 'Postúlate a eventos y festivales'],
+    producer: ['Encuentra artistas emergentes', 'Gestiona tu roster de artistas', 'Conecta con espacios culturales', 'Organiza y promueve eventos']
+  };
+
+  function selectRole(role, btn) {
+    selectedRole = role;
+    document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    // Update benefits
+    const benefitsEl = document.getElementById('roleBenefits');
+    benefitsEl.innerHTML = ROLE_BENEFITS[role].map(b => `<div class="benefit-item"><span>✅</span> ${b}</div>`).join('');
+
+    // Show/hide artist fields
+    const artistNameGroup = document.getElementById('artistNameGroup');
+    const genreGroup = document.getElementById('genreGroup');
+    const nameLabel = document.getElementById('nameLabel');
+
+    if (role === 'artist') {
+      artistNameGroup.style.display = '';
+      genreGroup.style.display = '';
+      nameLabel.textContent = 'Nombre completo';
+    } else if (role === 'producer') {
+      artistNameGroup.style.display = 'none';
+      genreGroup.style.display = '';
+      nameLabel.textContent = 'Nombre completo';
+    } else {
+      artistNameGroup.style.display = 'none';
+      genreGroup.style.display = 'none';
+      nameLabel.textContent = 'Nombre completo';
+    }
+  }
+
+  function togglePassword(id, btn) {
+    const inp = document.getElementById(id);
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+    btn.textContent = inp.type === 'password' ? '👁️' : '🙈';
+  }
+
+  function checkPasswordStrength(password) {
+    const bars = ['str1', 'str2', 'str3', 'str4'];
+    let strength = 0;
+    if (password.length >= 6) strength++;
+    if (password.length >= 10) strength++;
+    if (/[A-Z]/.test(password) || /[0-9]/.test(password)) strength++;
+    if (/[!@#$%^&*]/.test(password)) strength++;
+
+    const levels = ['', 'weak', 'medium', 'strong', 'strong'];
+    const labels = ['', 'Débil', 'Regular', 'Buena', 'Muy segura'];
+    const colors = ['', '#ef4444', '#f59e0b', '#4ade80', '#4ade80'];
+
+    bars.forEach((id, i) => {
+      const el = document.getElementById(id);
+      el.className = 'strength-bar';
+      if (i < strength) el.classList.add(levels[strength]);
+    });
+
+    const label = document.getElementById('strengthLabel');
+    if (password.length > 0) {
+      label.textContent = labels[strength];
+      label.style.color = colors[strength];
+    } else {
+      label.textContent = '';
+    }
+  }
+
+  async function handleRegister() {
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const password = document.getElementById('regPassword').value;
+    const confirm = document.getElementById('regConfirm').value;
+    const phone = document.getElementById('regPhone').value.trim();
+    const department = document.getElementById('regDepartment').value;
+    const terms = document.getElementById('regTerms').checked;
+    const errEl = document.getElementById('regError');
+    const btn = document.getElementById('regBtn');
+    const btnText = document.getElementById('regBtnText');
+
+    errEl.style.display = 'none';
+
+    // Validations
+    if (!name) { errEl.textContent = 'Por favor ingresa tu nombre'; errEl.style.display = 'block'; return; }
+    if (!email) { errEl.textContent = 'Por favor ingresa tu correo'; errEl.style.display = 'block'; return; }
+    if (!password || password.length < 6) { errEl.textContent = 'La contraseña debe tener al menos 6 caracteres'; errEl.style.display = 'block'; return; }
+    if (password !== confirm) { errEl.textContent = 'Las contraseñas no coinciden'; errEl.style.display = 'block'; return; }
+    if (!terms) { errEl.textContent = 'Debes aceptar los términos y condiciones'; errEl.style.display = 'block'; return; }
+
+    btn.disabled = true;
+    btnText.textContent = 'Creando cuenta...';
+
+    const artistName = document.getElementById('regArtistName')?.value.trim();
+    const genre = document.getElementById('regGenre')?.value;
+
+    const result = await AuthState.registerUser({
+      email, password, name,
+      role: selectedRole,
+      phone, department,
+      artistName: artistName || name,
+      genre: genre || ''
+    });
+
+    btn.disabled = false;
+    btnText.textContent = 'Crear cuenta gratis 🎵';
+
+    if (result.success) {
+      showToast('¡Cuenta creada exitosamente! 🎉', 'success');
+      setTimeout(() => {
+        if (selectedRole === 'artist') {
+          window.location.href = 'artistas.html';
+        } else {
+          window.location.href = 'index.html';
+        }
+      }, 1200);
+    } else {
+      errEl.textContent = result.error || 'Error al crear la cuenta. Intenta de nuevo.';
+      errEl.style.display = 'block';
+    }
+  }
+</script>
+<style>
+  .benefit-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 0; font-size: .85rem;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border);
+  }
+  .benefit-item:last-child { border-bottom: none; }
+</style>
+</body>
+</html>
